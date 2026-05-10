@@ -1,0 +1,115 @@
+{
+  "name": "jsonwebtoken",
+  "version": "10.0.0-refactor.0",
+  "description": "JSON Web Token implementation (symmetric and asymmetric)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    },
+    "./internals": {
+      "require": "./src/index-internals.js"
+    },
+    "./algorithms": {
+      "require": "./src/algorithms/index.js"
+    },
+    "./claims": {
+      "require": "./src/claims/index.js"
+    },
+    "./errors": {
+      "require": "./src/errors/index.js"
+    },
+    "./keys": {
+      "require": "./src/keys/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "nyc": {
+    "check-coverage": true,
+    "lines": 95,
+    "statements": 95,
+    "functions": 100,
+    "branches": 95,
+    "exclude": [
+      "./test/**"
+    ],
+    "reporter": [
+      "json",
+      "lcov",
+      "text-summary"
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "coverage": "nyc mocha --use_strict",
+    "test": "mocha",
+    "test:unit": "mocha test/unit/**/*.test.js",
+    "test:security": "mocha test/security/**/*.test.js",
+    "test:property": "mocha test/property/**/*.property.js --timeout 30000",
+    "test:fuzz": "mocha test/fuzz/**/*.fuzz.js --timeout 60000",
+    "test:types": "tsd",
+    "test:all": "mocha test/*.{js,cjs} test/unit/**/*.test.js test/security/**/*.test.js test/property/**/*.property.js test/fuzz/**/*.fuzz.js --timeout 30000",
+    "bench": "node test/perf/sign-verify.bench.js",
+    "prepare": "husky"
+  },
+  "tsd": {
+    "directory": "test/types"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/auth0/node-jsonwebtoken"
+  },
+  "keywords": [
+    "jwt"
+  ],
+  "author": "auth0",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/auth0/node-jsonwebtoken/issues"
+  },
+  "dependencies": {
+    "jws": "^4.0.1",
+    "lodash.includes": "^4.3.0",
+    "lodash.isboolean": "^3.0.3",
+    "lodash.isinteger": "^4.0.4",
+    "lodash.isnumber": "^3.0.3",
+    "lodash.isplainobject": "^4.0.6",
+    "lodash.isstring": "^4.0.1",
+    "lodash.once": "^4.0.0",
+    "ms": "^2.1.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
+    "@semantic-release/exec": "^7.0.3",
+    "atob": "^2.1.2",
+    "chai": "^4.1.2",
+    "conventional-changelog": "~1.1.0",
+    "conventional-changelog-conventionalcommits": "^9.3.0",
+    "eslint": "^4.19.1",
+    "husky": "^9.1.7",
+    "mocha": "^5.2.0",
+    "nsp": "^2.6.2",
+    "nyc": "^11.9.0",
+    "semantic-release": "^25.0.2",
+    "sinon": "^6.0.0"
+  },
+  "engines": {
+    "npm": ">=8",
+    "node": ">=18"
+  },
+  "files": [
+    "lib",
+    "src",
+    "decode.js",
+    "sign.js",
+    "verify.js",
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "ARCHITECTURE.md"
+  ]
+}
